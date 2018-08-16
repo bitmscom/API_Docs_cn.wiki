@@ -22,7 +22,7 @@
 	//更多币对的行情
 }
 ```
-data 说明：
+返回数据说明：
 ```
 	ask : 卖一价
 	bid:买一价
@@ -37,13 +37,13 @@ data 说明：
 ```
 
 #### GET /api/v1/ticker 获取实时行情
-Request:
+请求参数:
 
 | 参数名称   | 是否必须  | 数据类型      | 描述    | 取值范围   |
 | ------------ | ----- | ------ | -----  | ----------- |
 | symbol    | true  | string | Pairs  | btc2usd...|
 
-Response:
+响应数据:
 ```
 {
 	"ask":"33.16",
@@ -57,7 +57,7 @@ Response:
 	"volume":"10532696.39199642"
 }
 ```
-data 说明:
+返回数据说明:
 
 ```
 	ask : 卖一价
@@ -73,13 +73,13 @@ data 说明:
 
 #### GET /api/v1/depth 获取 Depth 数据
 
-Request:
+请求参数:
 
 | 参数名称   | 是否必须  | 数据类型      | 描述    | 取值范围   |
 | ------  | ----- | ------ | ------  |-------  |
 | symbol     | true  | string | 交易对   | btc2usd... |
 
-Response:
+响应数据:
 ```
 {
 	"asks": [
@@ -95,21 +95,22 @@ Response:
 	]
 }
 ```
-data 说明:
+
+返回数据说明:
 ```
   asks :卖方深度[价格, 委单量]
   bids :买方深度[价格, 委单量]
 ```
 
 #### GET /api/v1/trades 获取 Trades 数据
-Request:
+请求参数:
 
 | 参数名称   | 是否必须  | 数据类型      | 描述    | 取值范围   |
 | ------  | ----- | ------ | ------  |-------  |
 | symbol     | true  | string | 交易对   | btc2usd... |
 
 
-Response:
+响应数据:
 ```
 [
     {
@@ -120,8 +121,8 @@ Response:
      }
 ]
 ```
-data 说明：
 
+返回数据说明:
 ```
    amount: 成交量
    direction: 买卖类型
@@ -130,14 +131,14 @@ data 说明：
 ```
 
 #### GET /api/v1/kline 获取K线数据
-Request:
+请求参数:
 
 | 参数名称   | 是否必须  | 数据类型      | 描述    | 取值范围   |
 | ------  | ----- | ------ | ------  |-------  |
 | symbol     | true  | string | 交易对   | btc2usd... |
 | type       | true  | string | K线类型 | 1m, 5m, 15m, 30m, day, hour |
 
-Response:
+响应数据:
 ```
 [
    {
@@ -151,8 +152,8 @@ Response:
    }
 ]
 ```
-data 说明:
 
+返回数据说明:
 ```
    amount: 成交量
    close: 收盘价
