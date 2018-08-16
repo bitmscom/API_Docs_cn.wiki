@@ -243,13 +243,13 @@ data 说明：
 ```
 data 说明：
 ```
-  amount	        成交量	        string
-  close	         收盘价	        string
-  open	          开盘价	        string
-  high	          最高价        	string
-  low	           最低价	        string
-  volume	        成交额	        string
-  timestamp	     k线时间戳	     string
+  amount	  成交量
+  close	          收盘价	
+  open	          开盘价
+  high	          最高价
+  low	          最低价
+  volume	  成交额
+  timestamp	  k线时间戳
 ```
 
 **错误订阅的例子**
