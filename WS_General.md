@@ -13,7 +13,7 @@
 | ------------- | ---------------------------- | ---------------------------------------- |
 | Ticker        | ticker.$symbol        |                                          |
 | Depth         | depth.$symbol                |                                          |
-| Trade         | trade.$symbol                |                                          |
+| Trades        | trades.$symbol                |                                          |
 | KLine         | kline.$type.$symbol | $type 可选值：{ 1m, 5m, 15m, 30m, day, hour } |
 
 * `$symbol` 为币种，可选值： { btc2usd..... }
@@ -25,7 +25,7 @@
 成功建立和 WebSocket API 的连接之后，向 Server 发送如下格式的数据来订阅数据：
 ```
 {
-  "channel": "ticker.biex2eth"
+  "channel": "ticker.btc2usd"
 }
 ```
 
@@ -42,11 +42,12 @@
 订阅成功返回数据的例子：
 ```
 {
-    "channel":" ticker.biex2eth",
+    "channel":" ticker.btc2usd",
     "data":{
         "ask":2478.5,
         "bid":2478.3,
         "high":2555,
+        "idxAvg":"6321.50000000",
         "low":2466,
         "last":2478.51,
         "change":0.002,
@@ -59,11 +60,12 @@
 之后每当 Ticker 有更新时，client 会收到数据，例子：
 ```
 {
-    "channel":" ticker.biex2eth",
+    "channel":" ticker.btc2usd",
     "data":{
         "ask":2478.5,
         "bid":2478.3,
         "high":2555,
+        "idxAvg":"6321.50000000",
         "low":2466,
         "last":2478.51,
         "change":0.002,
@@ -75,16 +77,15 @@
 字段说明: 
 
 ```
-  bid	          买一价	              String
-  high	         最高价	              String
-  last	         最新成交价	           String
-  low	          最低价	               String
-  ask	          卖一价	               String
-  timestamp	    时间戳	               String
-  change	       涨跌幅	               String
-  volume	       成交量(最近的24小时)	   String
-  change	       涨跌幅	               String
-
+        ask			卖一价
+        bid			买一价
+        high			最高价
+        idxAvg			指数均价
+        low			最低价	
+        last			最新成交价
+        change			涨跌幅
+        timestamp		时间戳
+        volume			成交量(最近的24小时)
 ```
 
 
