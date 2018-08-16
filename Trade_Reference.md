@@ -86,7 +86,7 @@
 {
 	"status": "ok",
 	"data": {
-		"accountName": "yukai0625@qq.com",
+		"accountName": "bitmsTest@qq.com",
 		"lang": "zh_CN",
 		"accountStatus": "normal"
 	}
