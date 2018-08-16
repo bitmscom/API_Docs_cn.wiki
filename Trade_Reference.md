@@ -116,7 +116,7 @@
 			"amount": 0,
 			"currency": "BTC",
 			"frozenAmount": 0,
-			"usableAmount": 0
+			"availableAmount": 0
 		}
 	]
 }
@@ -126,7 +126,7 @@
     currency : 币种
     amount : 帐号余额
     frozenAmount : 冻结余额
-    usableAmount : 可用余额
+    availableAmount: 可用余额
 ```
 #### GET /fund/leveragedSpotAsset  获取杠杆现货账户资产
 
@@ -193,12 +193,12 @@
 返回数据说明：
 ```
      accountFundAsset : 账户净值
-     accountPositionValue : 当前持仓(USD)
+     accountPositionValue : 当前持仓价值(USD)
      explosionPrice : 预估强平价
      profitAndLoss : 当周盈亏
 ```
 
-#### GET /fund/withdraw  提币
+#### GET /fund/withdraw  提币申请
 
 请求参数:
 
@@ -207,7 +207,9 @@
 | address    | true  | string | 提币地址  |   | |
 | currency    | true  | string | 币种  |   |  |
 | amount    | true  | string | 提币数量  |   |  |
-| trade_pwd    | true  | string | 资金密码  |   |  |
+| fundPwd    | true  | string | 资金密码  |   |  |
+
+> 提币数量最大保留小数点后四位
 
 响应数据:
 ```
@@ -527,8 +529,8 @@ withdraw status:
 | 参数名称   | 是否必须  | 数据类型 | 描述      | 默认值   | 取值范围   |
 | ------------ | ----- | ------ | -----  | ---  |  ----------- |
 | symbol    | true  | string | 交易对  |   | btc2usd ...|
-| page    | false  | Integer | 当前页码  | 1   |   |
-| rows    | false  | Integer | 每页条数  | 10  |   |
+| page    | false  | Integer | 当前页码  |    |   |
+| rows    | false  | Integer | 每页条数  |   |   |
 | direct    | false  | string | 订单方向: buy, sell  |   | |
 | type    | false  | string | 订单类型: market, limit  |   |  |
 
@@ -595,7 +597,7 @@ withdraw status:
 | rows    | false  | Integer | 每页条数  | 10  |   |
 | type    | false  | string | 订单类型  |   | market, limit |
 | direct    | false  | string | 订单方向  |   | buy, sell |
-| states    | false  | string | 订单状态组合，使用’,’分割 。pre-submitted 准备提交, submitted 已提交, partial-filled 部分成交, filled 完全成交, canceled 已撤销  |   | pre-submitted, submitted ...|
+| state    | false  | string | 订单状态: noDeal 未成交, partialDeal 部分成交, allDeal 全部成交, withDrawed 已撤单  |   | |
 
 响应数据:
 ```
