@@ -1,5 +1,3 @@
-# Signing_API_Requests
-
 ## 安全认证
 
 目前关于apikey申请和修改，请在“API管理”页面进行相关操作。其中ApiKey为API 访问密钥，PrivateKey为用户对请求进行签名的密钥（仅申请时可见）。
