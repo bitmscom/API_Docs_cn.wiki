@@ -88,7 +88,7 @@
 	"data": {
 		"accountName": "yukai0625@qq.com",
 		"lang": "zh_CN",
-		"accountStatus": "正常"
+		"accountStatus": "normal"
 	}
 }
 ```
