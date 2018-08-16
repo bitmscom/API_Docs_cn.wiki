@@ -31,7 +31,7 @@ data 说明：
 	idxAvg:指数均价
 	last:最新成交价
 	low:最低价
-    name:币种名称
+	name:币种名称
 	timestamp:时间戳
 	volume:成交量(最近的24小时)
 ```
@@ -135,7 +135,7 @@ Request:
 | 参数名称   | 是否必须  | 数据类型      | 描述    | 取值范围   |
 | ------  | ----- | ------ | ------  |-------  |
 | symbol     | true  | string | 交易对   | btc2usd... |
-| type       | true  | string |  | 1m, 5m, 15m, 30m, day, hour |
+| type       | true  | string | K线类型 | 1m, 5m, 15m, 30m, day, hour |
 
 Response:
 ```
