@@ -77,7 +77,7 @@
 ```
 ### Account Request
 
-#### GET /account/info
+#### GET /account/info  获取账户信息
 
 请求参数: 无
 
@@ -99,7 +99,7 @@
      accountStatus : 用户状态(正常，冻结，注销)
 ```
 ### Fund Request
-#### GET /fund/pureSpotAsset    纯正现货账户资产
+#### GET /fund/pureSpotAsset  获取纯正现货账户资产
 
 请求参数:
 
@@ -128,7 +128,7 @@
     frozenAmount : 冻结余额
     usableAmount : 可用余额
 ```
-#### GET /fund/leveragedSpotAsset   杠杆现货账户资产
+#### GET /fund/leveragedSpotAsset  获取杠杆现货账户资产
 
 请求参数:
 
@@ -170,7 +170,7 @@
     realAvailableAmount : 实际可用余额
 ```
 
-#### GET /fund/leveragedAccountInfo
+#### GET /fund/leveragedAccountInfo  获取杠杆现货账户信息
 
 请求参数:
 
@@ -198,7 +198,7 @@
      profitAndLoss : 当周盈亏
 ```
 
-#### GET /fund/withdraw
+#### GET /fund/withdraw  提币
 
 请求参数:
 
@@ -220,7 +220,7 @@
 ```
      data : 提币ID
 ```
-#### GET /fund/withdraw_cancel
+#### GET /fund/withdraw_cancel  提币取消
 
 请求参数:
 
@@ -311,7 +311,7 @@ withdraw status:
 | unconfirm    			| 	未确认  		|
 | confirm    			| 	已确认  		|
 
-#### GET /fund/deposit_records
+#### GET /fund/deposit_records  充值记录
 
 请求参数:
 
@@ -360,7 +360,7 @@ withdraw status:
 ```
 ### Trade Request
 
-#### GET /order/orders
+#### GET /order/orders  下单
 
 请求参数:
 
@@ -384,7 +384,7 @@ withdraw status:
     data : 订单ID
 ```
 
-#### GET /order/order_cancel
+#### GET /order/order_cancel  撤单
 
 请求参数:
 
@@ -403,7 +403,7 @@ withdraw status:
 ```
     data : 订单ID
 ```
-#### GET /order/order_cancel_batch
+#### GET /order/order_cancel_batch  批量撤单
 
 请求参数:
 
@@ -433,7 +433,7 @@ withdraw status:
     result : 订单状态
     errorMsg : 订单撤销失败时返回的错误提示信息
 ```
-#### GET /order/order_info
+#### GET /order/order_info  订单信息
 
 请求参数:
 
@@ -447,42 +447,42 @@ withdraw status:
 	"status": "ok",
 	"data": {
 		"accountId": "115692871901777920",
-        "orderId": "123239394764132352",
-        "price": "9100",
-        "source": "api",
-        "state": "noDeal",
-        "symbol": "btc2usd",
-        "type": "limit",
-        "direct": "buy",
-        "amount": "0.1",
-        "dealAmount": "0.01",
-        "dealBalance": "910",
-        "dealFee": "0.01",
-        "finishedTime": "1534210920767",
-        "cancelTime": "1534210920800",
-        "createTime": "1534210948375"
+		"orderId": "123239394764132352",
+		"price": "9100",
+		"source": "api",
+		"state": "noDeal",
+		"symbol": "btc2usd",
+		"type": "limit",
+		"direct": "buy",
+		"amount": "0.1",
+		"dealAmount": "0.01",
+		"dealBalance": "910",
+		"dealFee": "0.01",
+		"finishedTime": "1534210920767",
+		"cancelTime": "1534210920800",
+		"createTime": "1534210948375"
 	}
 }
 ```
 返回数据说明：
 ```
 	accountId: 账户ID
-    orderId: 订单ID
-    price: 订单价格
-    source: 订单来源
-    state: 订单状态：noDeal 未成交, partialDeal 部分成交, allDeal 全部成交, withDrawed 已撤单
-    symbol: 交易对
-    type: 订单类型: market, limit
-    direct: 订单方向: buy, sell
-    amount: 订单数量
-    dealAmount: 成交数量
-    dealBalance: 成交价格
-    dealFee: 成交手续费
-    finishedTime: 完成时间
-    cancelTime: 撤单时间
-    createTime: 创建时间
+	orderId: 订单ID
+	price: 订单价格
+	source: 订单来源
+	state: 订单状态：noDeal 未成交, partialDeal 部分成交, allDeal 全部成交, withDrawed 已撤单
+	symbol: 交易对
+	type: 订单类型: market, limit
+	direct: 订单方向: buy, sell
+	amount: 订单数量
+	dealAmount: 成交数量
+	dealBalance: 成交价格
+	dealFee: 成交手续费
+	finishedTime: 完成时间
+	cancelTime: 撤单时间
+	createTime: 创建时间
 ```
-#### GET /order/deal_info
+#### GET /order/deal_info  订单成交信息
 
 请求参数:
 
@@ -520,7 +520,7 @@ withdraw status:
     source: 订单来源
     type: 订单类型
 ```
-#### GET /order/order_current
+#### GET /order/order_current  当前未成交订单
 
 请求参数:
 
@@ -542,17 +542,17 @@ withdraw status:
 		"list": [
 			{
 				"amount": 0.01,
-                "createTime": 1533696309128,
-                "direct": "sell",
-                "dealAmount": 0,
-                "dealBalance": 0,
-                "dealFee": 0,
-                "id": 121431966917595136,
-                "price": 19000,
-                "source": "api",
-                "state": "noDeal,
-                "symbol": "btc2usd",
-                "type": "limit"
+				"createTime": 1533696309128,
+				"direct": "sell",
+				"dealAmount": 0,
+				"dealBalance": 0,
+				"dealFee": 0,
+				"id": 121431966917595136,
+				"price": 19000,
+				"source": "api",
+				"state": "noDeal,
+				"symbol": "btc2usd",
+				"type": "limit"
 			},
 			...
 		],
@@ -572,19 +572,19 @@ withdraw status:
 返回数据说明：
 ```
 	amount: 委托数量
-    createTime: 订单创建时间
-    direct: 订单方向
-    dealAmount: 已成交数量
-    dealBalance: 已成交总金额
-    dealFee: 已成交手续费
-    id: 订单ID
-    price: 订单价格
-    source: 订单来源
-    state: 订单状态: noDeal 未成交, partialDeal 部分成交, allDeal 全部成交, withDrawed 已撤单
-    symbol: 交易对
-    type: 订单类型: market:市价, limit:限价
+	createTime: 订单创建时间
+	direct: 订单方向
+	dealAmount: 已成交数量
+	dealBalance: 已成交总金额
+	dealFee: 已成交手续费
+	id: 订单ID
+	price: 订单价格
+	source: 订单来源
+	state: 订单状态: noDeal 未成交, partialDeal 部分成交, allDeal 全部成交, withDrawed 已撤单
+	symbol: 交易对
+	type: 订单类型: market:市价, limit:限价
 ```
-#### GET /order/order_history
+#### GET /order/order_history  历史订单
 
 请求参数:
 
