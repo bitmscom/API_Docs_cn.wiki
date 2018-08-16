@@ -25,7 +25,8 @@
         "last":2478.51,
         "change":0.002,
         "timestamp":1411718074965,
-        "volume":49020.30
+        "volume":49020.30,
+        "idxAvg":"6321.50000000"
     }
 }
 ```
@@ -42,7 +43,8 @@
         "last":2478.51,
         "change":0.002,
         "timestamp":1411718074965,
-        "volume":49020.30
+        "volume":49020.30,
+        "idxAvg":"6321.50000000"
     }
 }
 ```
@@ -60,22 +62,24 @@
         "last":2478.51,
         "change":0.002,
         "timestamp":1411718074965,
-        "volume":49020.30
+        "volume":49020.30,
+        "idxAvg":"6321.50000000"
     }
 }
 ```
 
 data 说明：
 ```
- bid	           买一价	            String
- high	           最高价        	    String
- last	           最新成交价	            String
- low	           最低价	            String
- ask	           卖一价	            String
- timestamp	   时间戳	            String
- change	           涨跌幅	            String
- volume	           成交量(最近的24小时)	    String
- change	           涨跌幅	            String
+ bid	           买一价
+ high	           最高价
+ last	           最新成交价
+ low	           最低价
+ ask	           卖一价
+ timestamp	   时间戳
+ change	           涨跌幅
+ volume	           成交量(最近的24小时)
+ change	           涨跌幅
+ idxAvg            指数均价
 ```
 
 ## 订阅 Depth 数据 depth.$symbol
@@ -188,10 +192,10 @@ data 说明：
 
 data 说明：
 ```
-  amount	     成交量	    String
-  direction	     买卖类型	    String
-  price	             成交价	    String
-  timestamp	     时间戳	    String
+  amount	     成交量
+  direction	     买卖类型
+  price	             成交价
+  timestamp	     时间戳
 ```
 
 
