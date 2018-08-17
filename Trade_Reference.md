@@ -374,6 +374,8 @@ withdraw status:
 | amount    | true  | string | 委托数量  |   |  |
 | price    | true  | string | 委托价格  |   |  |
 
+> 目前只支持limit类型
+
 响应数据:
 ```
 {
