@@ -86,7 +86,7 @@
 {
 	"status": "ok",
 	"data": {
-		"accountName": "bitmsTest@qq.com",
+		"accountName": "bitmsTest@bitms.com",
 		"lang": "zh_CN",
 		"accountStatus": "normal"
 	}
@@ -96,7 +96,7 @@
 ```
      accountName : 账户名
      lang : 语言
-     accountStatus : 用户状态(正常，冻结，注销)
+     accountStatus : 用户状态(正常 normal，冻结 frozen)
 ```
 ### Fund Request
 #### GET /fund/pureSpotAsset  获取纯正现货账户资产
