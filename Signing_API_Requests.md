@@ -35,7 +35,7 @@
     将业务参数进行AES加密，并得到content值。
     请一定注意：对于GET请求，content参数和公共参数一样放在请求头上,对于POST请求，content参数放入body中。
 
-		AES加密密钥: encrypt = "123456789";
+		AES加密密钥: encrypt_key = "123456789";
 		AES加密类型: encryptType = "AES";
 		content加密后得到: encryptContent = "czfWA+2oJG4MQIUh4brHDfsGbCFkGQjlDRaO6++BVY4XFaNEU8tt0LJmkTSrdz+MJdE2w8UZYxBDRQKFi0wq42phXT7wOOl3U4zDIrjgyZQ=";
 		对加密得到的字符串进行编码得到: query=czfWA%2B2oJG4MQIUh4brHDfsGbCFkGQjlDRaO6%2B%2BBVY4XFaNEU8tt0LJmkTSrdz%2BMJdE2w8UZYxBDRQKFi0wq42phXT7wOOl3U4zDIrjgyZQ%3D
@@ -96,7 +96,12 @@
 		
 	下单为POST请求，将content添加进body中则可以发送请求获取返回结果
 	
-	    {
-        	"status": "ok",
-        	"data": "32456743343"
+	    resJson = "{"status":"ok","data":"UQM8Ry7Tj/oI6CL51nzTKvUgg5xFvNf7ewZwjPp+4nY="}"
+	    
+	返回结果中data需要进行AES解密, 密钥和发送请求的密钥相同, 参照字段 *encrypt_key*
+	解密之后得到最终返回结果: 
+	
+        {
+            "status": "ok",
+            "data": "32456743343"
         }
