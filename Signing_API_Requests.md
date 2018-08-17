@@ -45,7 +45,7 @@
 
 	1 ) 获取请求参数json
 	
-	注意：这边加签使用的content为encryptContent的值
+	注意：这边加签使用的content为 `encryptContent` 的值
 	
 		String requestJson = 
 		{
@@ -98,7 +98,7 @@
 	
 	    resJson = "{"status":"ok","data":"UQM8Ry7Tj/oI6CL51nzTKvUgg5xFvNf7ewZwjPp+4nY="}"
 	    
-	返回结果中data需要进行AES解密, 密钥和发送请求的密钥相同, 参照字段 *encrypt_key*
+	返回结果中 `data` 需要进行AES解密, 密钥和发送请求的密钥相同, 参照字段 `encrypt_key`
 	解密之后得到最终返回结果: 
 	
         {
