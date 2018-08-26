@@ -37,9 +37,9 @@
 
 		AES加密密钥: encrypt_key = "123456789";
 		AES加密类型: encryptType = "AES";
-                AES加密模式是: CBC
-                AES填充模式是: PKCS5Padding
-                AES初始化向量参数为: iv = "0102030405060708";
+		AES加密模式是: CBC
+		AES填充模式是: PKCS5Padding
+		AES初始化向量参数为: iv = "0102030405060708";
 		content加密后得到: encryptContent = "czfWA+2oJG4MQIUh4brHDfsGbCFkGQjlDRaO6++BVY4XFaNEU8tt0LJmkTSrdz+MJdE2w8UZYxBDRQKFi0wq42phXT7wOOl3U4zDIrjgyZQ=";
 		对加密得到的字符串进行编码得到: query=czfWA%2B2oJG4MQIUh4brHDfsGbCFkGQjlDRaO6%2B%2BBVY4XFaNEU8tt0LJmkTSrdz%2BMJdE2w8UZYxBDRQKFi0wq42phXT7wOOl3U4zDIrjgyZQ%3D
 		最后对上面得到的字符串序列化得到content参数 : content: {99, 111, 110, 116, 101, 110, 116, 61 more}
