@@ -32,11 +32,14 @@
 
 	2 ) 获取content参数
 	
-    将业务参数进行AES加密，并得到content值。
+    将业务参数进行AES-128加密，并得到content值。
     请一定注意：对于GET请求，content参数和公共参数一样放在请求头上,对于POST请求，content参数放入body中。
 
 		AES加密密钥: encrypt_key = "123456789";
 		AES加密类型: encryptType = "AES";
+                AES加密模式是: CBC
+                AES填充模式是: PKCS5Padding
+                AES初始化向量参数为: iv = "0102030405060708";
 		content加密后得到: encryptContent = "czfWA+2oJG4MQIUh4brHDfsGbCFkGQjlDRaO6++BVY4XFaNEU8tt0LJmkTSrdz+MJdE2w8UZYxBDRQKFi0wq42phXT7wOOl3U4zDIrjgyZQ=";
 		对加密得到的字符串进行编码得到: query=czfWA%2B2oJG4MQIUh4brHDfsGbCFkGQjlDRaO6%2B%2BBVY4XFaNEU8tt0LJmkTSrdz%2BMJdE2w8UZYxBDRQKFi0wq42phXT7wOOl3U4zDIrjgyZQ%3D
 		最后对上面得到的字符串序列化得到content参数 : content: {99, 111, 110, 116, 101, 110, 116, 61 more}
