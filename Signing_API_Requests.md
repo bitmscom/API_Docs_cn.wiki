@@ -12,7 +12,7 @@
 * 编码格式(charset) : 请求使用的编码格式，仅支持UTF-8
 * 内容加密密钥(encrypt_key) : aes密钥, 随机值
 * API密钥(api_key) : 用户API密钥
-* 数据格式(format) : 仅支持JSON
+* 数据格式(format) : 仅支持JSON格式，固定为: json
 * 版本(version) : 调用的接口版本，固定为：1.0
 * 签名类型(sign_type) : 签名类型，默认RSA256签名
 * 时间戳(timestamp) : 发送请求的时间,精确到毫秒
