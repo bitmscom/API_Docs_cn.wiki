@@ -307,7 +307,7 @@ withdraw status:
 | ------------ |  ----------- |
 | noApprove    			| 	无需审核  	|
 | auditPending    		| 	待审核  		|
-| auditReject    		| 	审核绝对  	|
+| auditReject    		| 	审核拒绝  	|
 | checkPending    		| 	待复核  		|
 | checkReject    		| 	复核拒绝  	|
 | noTransfer    		| 	无需划拨  	|
