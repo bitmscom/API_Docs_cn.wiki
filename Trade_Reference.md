@@ -185,6 +185,7 @@
 	"data": {
 	    "accountFundAsset":"10.2",
 	    "accountPositionValue":"0.1089",
+	    "direction":"Long",
 	    "explosionPrice":"0.0000",
 	    "profitAndLoss":"-0.0011"
 	}
@@ -194,6 +195,7 @@
 ```
      accountFundAsset : 账户净值
      accountPositionValue : 当前持仓价值(USD)
+     direction : 账户持仓方向(多头 Long, 空头 Short, 无仓 None)
      explosionPrice : 预估强平价
      profitAndLoss : 当周盈亏
 ```
