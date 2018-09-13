@@ -128,47 +128,6 @@
     frozenAmount : 冻结余额
     availableAmount: 可用余额
 ```
-#### GET /fund/leveragedSpotAsset  获取杠杆现货账户资产
-
-请求参数:
-
-| 参数名称   | 是否必须  | 数据类型 | 描述      | 默认值   | 取值范围   |
-| ------------ | ----- | ------ | -----  | ---  |  ----------- |
-| symbol    | false  | string | symbol  |   | btc2usd...|
-
-响应数据:
-```
-{
-	"status": "ok",
-	"data": [
-		{
-			"currency": "USD",
-			"amount": 10.2,
-			"frozenAmount": 0,
-			"loanAmount": 0,
-			"markAvailableAmount": 6.8,
-			"realAvailableAmount": 6522.1
-		},
-		{
-			"currency": "BTC",
-			"amount": 4.5,
-			"frozenAmount": 0,
-			"loanAmount": 0,
-			"markAvailableAmount": 14.8465,
-			"realAvailableAmount": 22.4163
-		}
-	]
-}
-```
-返回数据说明：
-```
-    currency : 币种
-    amount : 帐号余额
-    frozenAmount : 冻结余额
-    loanAmount : 借贷金额
-    markAvailableAmount : 标记余额
-    realAvailableAmount : 实际可用余额
-```
 
 #### GET /fund/leveragedAccountInfo  获取杠杆现货账户信息
 
@@ -183,21 +142,38 @@
 {
 	"status": "ok",
 	"data": {
-	    "accountFundAsset":"10.2",
-	    "accountPositionValue":"0.1089",
-	    "direction":"Long",
-	    "explosionPrice":"0.0000",
-	    "profitAndLoss":"-0.0011"
+		"accountFundAsset": 0E-8,
+		"accountPositionValue": 0E-8,
+		"btcMarkAvailableAmount": 0,
+		"direction": "None",
+		"explosionPrice": 0,
+		"openPositonAvg": 0,
+		"profit": 0,
+		"profitAndLoss": 0.0000,
+		"profitRate": 0,
+		"realTimeLeverage": "0",
+		"startLever": 0,
+		"startMargin": 0,
+		"startPlatPrice": 6393,
+		"usdMarkAvailableAmount": 0
 	}
 }
 ```
 返回数据说明：
 ```
-     accountFundAsset : 账户净值
-     accountPositionValue : 当前持仓价值(USD)
-     direction : 账户持仓方向(多头 Long, 空头 Short, 无仓 None)
-     explosionPrice : 预估强平价
-     profitAndLoss : 当周盈亏
+    accountFundAsset : 账户净值
+    accountPositionValue : 当前持仓价值(USD)
+    direction : 账户持仓方向(多头 Long, 空头 Short, 无仓 None)
+    explosionPrice : 预估强平价
+    profitAndLoss : 当周盈亏
+    usdMarkAvailableAmount: usd标记余额
+    btcMarkAvailableAmount: btc标记余额
+    openPositonAvg: 开仓均价
+    startPlatPrice: 结算基价
+    startMargin: 起始保金
+    startLever: 起始杠杆
+    realTimeLeverage: 实时杠杆
+    profit: 收益比率
 ```
 
 #### GET /fund/withdraw  提币申请
@@ -373,7 +349,7 @@ withdraw status:
 | symbol    | true  | string | 币种  |   | btc2usd ...|
 | type    | true  | string | market：市价, limit：限价  |   |  |
 | direct    | true  | string | buy:买, sell:卖  |   |  |
-| amount    | true  | string | 委托数量  |   |  |
+| amount    | true  | string | 委托数量(张)  |   |  |
 | price    | true  | string | 委托价格  |   |  |
 
 > 目前只支持limit类型
@@ -462,7 +438,6 @@ withdraw status:
 		"direct": "buy",
 		"amount": "0.1",
 		"dealAmount": "0.01",
-		"dealBalance": "910",
 		"dealFee": "0.01",
 		"finishedTime": "1534210920767",
 		"cancelTime": "1534210920800",
@@ -480,9 +455,8 @@ withdraw status:
 	symbol: 交易对
 	type: 订单类型: market, limit
 	direct: 订单方向: buy, sell
-	amount: 订单数量
-	dealAmount: 成交数量
-	dealBalance: 成交价格
+	amount: 订单数量(张)
+	dealAmount: 成交数量(张)
 	dealFee: 成交手续费
 	finishedTime: 完成时间
 	cancelTime: 撤单时间
@@ -506,7 +480,7 @@ withdraw status:
 			"orderId": "123590473188118528",
 			"symbol": "btc2usd",
 			"dealAmount": "0.01",
-			"dealBalance": "90",
+			"dealPrice": "90",
 			"dealTime": "1534210948533",
 			"source": "api",
 			"type": "buy"
@@ -520,8 +494,8 @@ withdraw status:
     dealId: 订单成交ID
     orderId: 订单ID
     symbol: 交易对
-    dealAmount: 成交数量
-    dealBalance: 成交金额
+    dealAmount: 成交数量(张)
+    dealPrice: 成交价格
     dealTime: 成交时间
     source: 订单来源
     type: 订单类型
@@ -551,7 +525,6 @@ withdraw status:
 				"createTime": 1533696309128,
 				"direct": "sell",
 				"dealAmount": 0,
-				"dealBalance": 0,
 				"dealFee": 0,
 				"id": 121431966917595136,
 				"price": 19000,
@@ -577,11 +550,10 @@ withdraw status:
 ```
 返回数据说明：
 ```
-	amount: 委托数量
+	amount: 委托数量(张)
 	createTime: 订单创建时间
 	direct: 订单方向
-	dealAmount: 已成交数量
-	dealBalance: 已成交总金额
+	dealAmount: 已成交数量(张)
 	dealFee: 已成交手续费
 	id: 订单ID
 	price: 订单价格
@@ -614,7 +586,6 @@ withdraw status:
 				"createTime": 1533634492074,
 				"direct": "buy",
 				"dealAmount": 0,
-				"dealBalance": 0,
 				"dealFee": 0,
 				"id": 121172662394294272,
 				"price": 10000,
@@ -640,11 +611,10 @@ withdraw status:
 ```
 返回数据说明：
 ```
-    amount: 委托数量
+    amount: 委托数量 (张)
     createTime: 订单创建时间
     direct: 订单方向
-    dealAmount: 已成交数量
-    dealBalance: 已成交总金额
+    dealAmount: 已成交数量 (张)
     dealFee: 已成交手续费
     id: 订单ID
     price: 订单价格
