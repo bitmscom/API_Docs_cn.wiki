@@ -2,7 +2,7 @@
 
 ### Common Request
 
-#### GET /common/currencys  获取所有币种
+#### GET /api/v1/common/currencys  获取所有币种
 
 请求参数: 无
 
@@ -26,7 +26,7 @@
 ```
      币种列表
 ```
-#### GET /common/symbols    获取所有交易对
+#### GET /api/v1/common/symbols    获取所有交易对
 
 请求参数: 无
 
@@ -60,7 +60,7 @@
      amountPrecision : 数量精度位数
      symbolPartition : 交易区
 ```
-#### GET /common/timestamp  获取系统时间戳
+#### GET /api/v1/common/timestamp  获取系统时间戳
 
 请求参数: 无
 
@@ -77,7 +77,7 @@
 ```
 ### Account Request
 
-#### GET /account/info  获取账户信息
+#### GET /api/v1/account/info  获取账户信息
 
 请求参数: 无
 
@@ -99,7 +99,7 @@
      accountStatus : 用户状态(正常 normal，冻结 frozen)
 ```
 ### Fund Request
-#### GET /fund/pureSpotAsset  获取纯正现货账户资产
+#### GET /api/v1/fund/pureSpotAsset  获取纯正现货账户资产
 
 请求参数:
 
@@ -129,7 +129,7 @@
     availableAmount: 可用余额
 ```
 
-#### GET /fund/leveragedAccountInfo  获取杠杆现货账户信息
+#### GET /api/v1/fund/leveragedAccountInfo  获取杠杆现货账户信息
 
 请求参数:
 
@@ -176,7 +176,7 @@
     profit: 收益比率
 ```
 
-#### GET /fund/withdraw  提币申请
+#### GET /api/v1/fund/withdraw  提币申请
 
 请求参数:
 
@@ -200,7 +200,7 @@
 ```
      data : 提币ID
 ```
-#### GET /fund/withdraw_cancel  提币取消
+#### GET /api/v1/fund/withdraw_cancel  提币取消
 
 请求参数:
 
@@ -219,7 +219,7 @@
 ```
     data : 提币ID
 ```
-#### GET /fund/withdraw_records     提币记录
+#### GET /api/v1/fund/withdraw_records     提币记录
 
 请求参数:
 
@@ -291,7 +291,7 @@ withdraw status:
 | unconfirm    			| 	未确认  		|
 | confirm    			| 	已确认  		|
 
-#### GET /fund/deposit_records  充值记录
+#### GET /api/v1/fund/deposit_records  充值记录
 
 请求参数:
 
@@ -340,7 +340,7 @@ withdraw status:
 ```
 ### Trade Request
 
-#### GET /order/orders  下单
+#### GET /api/v1/order/orders  下单
 
 请求参数:
 
@@ -366,7 +366,7 @@ withdraw status:
     data : 订单ID
 ```
 
-#### GET /order/order_cancel  撤单
+#### GET /api/v1/order/order_cancel  撤单
 
 请求参数:
 
@@ -385,7 +385,7 @@ withdraw status:
 ```
     data : 订单ID
 ```
-#### GET /order/order_cancel_batch  批量撤单
+#### GET /api/v1/order/order_cancel_batch  批量撤单
 
 请求参数:
 
@@ -415,7 +415,7 @@ withdraw status:
     result : 订单状态
     errorMsg : 订单撤销失败时返回的错误提示信息
 ```
-#### GET /order/order_info  订单信息
+#### GET /api/v1/order/order_info  订单信息
 
 请求参数:
 
@@ -462,7 +462,7 @@ withdraw status:
 	cancelTime: 撤单时间
 	createTime: 创建时间
 ```
-#### GET /order/deal_info  订单成交信息
+#### GET /api/v1/order/deal_info  订单成交信息
 
 请求参数:
 
@@ -500,7 +500,7 @@ withdraw status:
     source: 订单来源
     type: 订单类型
 ```
-#### GET /order/order_current  当前未成交订单
+#### GET /api/v1/order/order_current  当前未成交订单
 
 请求参数:
 
@@ -562,7 +562,7 @@ withdraw status:
 	symbol: 交易对
 	type: 订单类型: market:市价, limit:限价
 ```
-#### GET /order/order_history  历史订单
+#### GET /api/v1/order/order_history  历史订单
 
 请求参数:
 
