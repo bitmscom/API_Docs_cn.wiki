@@ -55,7 +55,7 @@
 			"charset": "UTF-8",
 			"encrypt_key": "123456789",
 			"api_key": "8z4N6PF7qPD2VisGCgr5CkNzsWpzZRAevgfdTWLmXIeqVtRmfy1wWY4EcblG2hEF",
-			"format": "JSON",
+			"format": "json",
 			"version": "1.0",
 			"sign_type": "RSA2",
 			"timestamp": "1533718828",
