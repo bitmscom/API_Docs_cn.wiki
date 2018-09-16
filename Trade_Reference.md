@@ -129,7 +129,7 @@
     availableAmount: 可用余额
 ```
 
-#### GET /api/v1/fund/leveragedAccountInfo  获取杠杆现货账户信息
+#### GET /api/v1/fund/leveragedAccountInfo  获取合约账户信息
 
 请求参数:
 
