@@ -28,7 +28,7 @@
 
 	1 ) 获取业务参数的json字符串
 
-		contentJson = "{"symbol":"btc2usd","type":"limit","direct":"sell","amount":0.001,"price":5000}"
+		contentJson = "{"symbol":"btc2usd","type":"limit","direct":"sell","amount":100,"price":5000}"
 
 	2 ) 获取content参数
 	
