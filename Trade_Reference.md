@@ -176,7 +176,7 @@
     profit: 收益比率
 ```
 
-#### GET /api/v1/fund/withdraw  提币申请
+#### POST /api/v1/fund/withdraw  提币申请
 
 请求参数:
 
@@ -200,7 +200,7 @@
 ```
      data : 提币ID
 ```
-#### GET /api/v1/fund/withdraw_cancel  提币取消
+#### POST /api/v1/fund/withdraw_cancel  提币取消
 
 请求参数:
 
@@ -340,7 +340,7 @@ withdraw status:
 ```
 ### Trade Request
 
-#### GET /api/v1/order/orders  下单
+#### POST /api/v1/order/orders  下单
 
 请求参数:
 
@@ -366,7 +366,7 @@ withdraw status:
     data : 订单ID
 ```
 
-#### GET /api/v1/order/order_cancel  撤单
+#### POST /api/v1/order/order_cancel  撤单
 
 请求参数:
 
@@ -385,7 +385,7 @@ withdraw status:
 ```
     data : 订单ID
 ```
-#### GET /api/v1/order/order_cancel_batch  批量撤单
+#### POST /api/v1/order/order_cancel_batch  批量撤单
 
 请求参数:
 
