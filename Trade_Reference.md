@@ -143,6 +143,7 @@
 	"status": "ok",
 	"data": [
 		{
+                        "symbol": "btc2usd",
 			"equity": 0.00000000,
 			"holding": 0,
 			"direction": "None",
@@ -162,6 +163,7 @@
 ```
 返回数据说明：
 ```
+    symbol : 币对
     equity : 账户净值
     holding : 当前持仓价值(USD)
     direction : 账户持仓方向(多头 Long, 空头 Short, 无仓 None)
