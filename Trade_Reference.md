@@ -124,7 +124,7 @@
 返回数据说明：
 ```
     currency : 币种
-    amount : 帐号余额
+    amount : 账户余额
     frozenAmount : 冻结余额
     availableAmount: 可用余额
 ```
@@ -141,39 +141,40 @@
 ```
 {
 	"status": "ok",
-	"data": {
-		"accountFundAsset": 0.00000000,
-		"accountPositionValue": 0.00000000,
-		"btcMarkAvailableAmount": 0,
-		"direction": "None",
-		"explosionPrice": 0,
-		"openPositonAvg": 0,
-		"profit": 0,
-		"profitAndLoss": 0.0000,
-		"profitRate": 0,
-		"realTimeLeverage": "0",
-		"startLever": 0,
-		"startMargin": 0,
-		"startPlatPrice": 6393,
-		"usdMarkAvailableAmount": 0
-	}
+	"data": [
+		{
+			"equity": 0.00000000,
+			"holding": 0,
+			"direction": "None",
+			"liquidation": 0.00,
+			"weeklyProfitAndLoss": 0.00009743,
+			"usdMarkBalance": 0,
+			"btcMarkBalance": 0,
+			"avg": 0.00,
+			"initialMargin": 0.00000000,
+			"initialleverage": 0.00,
+			"rtLeverage": 0.00,
+			"holdingProfitAndLoss": 0.00000000,
+			"plRatio": 0.00
+		}
+	]
 }
 ```
 返回数据说明：
 ```
-    accountFundAsset : 账户净值
-    accountPositionValue : 当前持仓价值(USD)
+    equity : 账户净值
+    holding : 当前持仓价值(USD)
     direction : 账户持仓方向(多头 Long, 空头 Short, 无仓 None)
-    explosionPrice : 预估强平价
-    profitAndLoss : 当周盈亏
-    usdMarkAvailableAmount: usd标记余额
-    btcMarkAvailableAmount: btc标记余额
-    openPositonAvg: 开仓均价
-    startPlatPrice: 结算基价
-    startMargin: 起始保金
-    startLever: 起始杠杆
-    realTimeLeverage: 实时杠杆
-    profit: 收益比率
+    liquidation : 预估强平价
+    weeklyProfitAndLoss : 当周盈亏
+    usdMarkBalance: usd标记余额
+    btcMarkBalance: btc标记余额
+    avg: 开仓均价
+    initialMargin: 起始保金
+    initialleverage: 起始杠杆
+    rtLeverage: 实时杠杆
+    holdingProfitAndLoss:持仓收益
+    plRatio: 收益比率
 ```
 
 #### POST /api/v1/fund/withdraw  提币申请
