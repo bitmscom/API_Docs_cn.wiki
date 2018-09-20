@@ -149,8 +149,8 @@
 			"direction": "None",
 			"liquidation": 0.00,
 			"weeklyProfitAndLoss": 0.00009743,
-			"usdMarkBalance": 0,
-			"btcMarkBalance": 0,
+			"maxBuyAmount": 0,
+			"maxSellAmount": 0,
 			"avg": 0.00,
 			"initialMargin": 0.00000000,
 			"initialleverage": 0.00,
@@ -169,8 +169,8 @@
     direction : 账户持仓方向(多头 Long, 空头 Short, 无仓 None)
     liquidation : 预估强平价
     weeklyProfitAndLoss : 当周盈亏
-    usdMarkBalance: usd标记余额
-    btcMarkBalance: btc标记余额
+    maxBuyAmount: 最大可买数量
+    maxSellAmount: 最大可卖数量
     avg: 开仓均价
     initialMargin: 起始保金
     initialleverage: 起始杠杆
